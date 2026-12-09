@@ -77,7 +77,6 @@
             if (iniciouCampanha) {
                 logos.forEach(({ elemento, original }) => {
                     elemento.src = original;
-                    delete elemento.dataset.natalActive;
                 });
                 iniciouCampanha = false;
             }
@@ -93,7 +92,6 @@
                     if (Date.now() < fim) {
                         logos.forEach(({ elemento }) => {
                             elemento.src = logoNatal.src;
-                            elemento.dataset.natalActive = "";
                         });
                     }
                 }, { once: true });
