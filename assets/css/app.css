@@ -13,14 +13,11 @@
   --page-glow: rgb(53 99 159 / 25%);
   --page-shade: #1b2330;
   --chrome-glow: rgb(63 128 209 / 24%);
-  --chrome-start: #131a25;
-  --chrome-end: #1e2b3d;
-  --chrome-edge: #354763;
-  --card: #1b2431;
-  --card-hover: #222e40;
-  --card-shade: #111925;
-  --card-glow: rgb(61 123 197 / 22%);
-  --card-dot: rgb(143 178 224 / 19%);
+  --header-start: #181d27;
+  --header-end: #111722;
+  --chrome-edge: #323d50;
+  --card: #212936;
+  --card-hover: #242e3d;
   --text:#f5f5f5;
   --muted:#c7c7c7;
   --border:#2b2b2b;
@@ -47,10 +44,6 @@
   --btn-primary-text-hover: #d4af37;
 
   /* underline do menu (tema escuro = branco) */
-  --card-art:
-    radial-gradient(circle, var(--card-dot) .65px, transparent 1.15px),
-    radial-gradient(ellipse at 100% 0%, var(--card-glow), transparent 72%),
-    linear-gradient(148deg, transparent 28%, var(--card-shade));
   --disc-rule: linear-gradient(90deg, var(--disc-d), var(--disc-i), var(--disc-s), var(--disc-c));
   --nav-underline:#ffffff;
 
@@ -65,14 +58,11 @@ html[data-theme="light"]{
   --page-glow: rgb(85 157 226 / 20%);
   --page-shade: #edf4fb;
   --chrome-glow: rgb(109 165 222 / 31%);
-  --chrome-start: #fbfdff;
-  --chrome-end: #e3effd;
-  --chrome-edge: #bdcfe4;
-  --card: #f5f9ff;
-  --card-hover: #e8f2ff;
-  --card-shade: #e3effd;
-  --card-glow: rgb(121 175 230 / 25%);
-  --card-dot: rgb(55 107 168 / 20%);
+  --header-start: #fff;
+  --header-end: #f4f6fa;
+  --chrome-edge: #ccd7e5;
+  --card: #fff;
+  --card-hover: #fbfcff;
   --text:#111827;
   --muted:#4b5563;
   --border:#e5e7eb;
@@ -150,7 +140,7 @@ h3{ font-weight:600; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 76px;
+  min-height: 84px;
   padding: 10px 16px;
 }
 .brand {
@@ -161,7 +151,7 @@ h3{ font-weight:600; }
 }
 .brand-img {
   display: block;
-  width: clamp(116px, 14vw, 148px);
+  width: clamp(146px, 15vw, 184px);
   height: auto;
 }
 .links {
@@ -290,8 +280,6 @@ html:not([data-theme="light"]) .button.primary {
 .container{max-width:1100px;margin:24px auto;padding:0 16px}
 .card{
   background-color: var(--card);
-  background-image: var(--card-art);
-  background-size: 13px 13px, auto, auto;
   padding:24px;
   border:1px solid var(--border);
   border-radius:14px;
@@ -313,59 +301,53 @@ html:not([data-theme="light"]) .button.primary {
 /* Tipos base */
 h1,h2,h3{margin:0 0 12px}
 p{margin:8px 0;color:var(--text)}
-.site-header,
-.site-footer {
-  background:
-    radial-gradient(circle, var(--card-dot) .7px, transparent 1.1px) 0 0 / 16px 16px,
-    radial-gradient(ellipse at 5% 10%, var(--chrome-glow), transparent 56%),
-    linear-gradient(118deg, var(--chrome-start), var(--chrome-end));
+.site-header {
+  background: linear-gradient(180deg, var(--header-start), var(--header-end));
 }
-.site-header::after,
-.site-footer::before {
+.site-header::after {
   content: "";
   position: absolute;
   inset-inline: 0;
+  bottom: -1px;
   width: min(1100px, 90%);
   height: 2px;
   margin-inline: auto;
   background: var(--disc-rule);
-  opacity: .80;
+  opacity: .8;
   border-radius: 999px;
   pointer-events: none;
 }
-.site-header::after { bottom: -1px; }
-.site-footer::before { top: -1px; }
 .site-footer {
-  position: relative;
-  padding: 24px 16px;
-  border-top: 1px solid var(--chrome-edge);
+  padding: 27px 16px;
+  border-top: 1px solid #49698e;
+  background: linear-gradient(108deg, #101a29, #1e3550 50%, #111d2d);
+  color: #dbe6f6;
   text-align: center;
 }
 .site-footer > div {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 8px 14px;
-  max-width: 1100px;
+  justify-content: space-between;
+  gap: 12px 24px;
+  width: min(100%, 1068px);
   margin-inline: auto;
-  color: var(--muted);
+  font-size: .9rem;
 }
-.site-footer .sep { opacity: .55; }
+.site-footer .sep { display: none; }
 .footer-crv {
-  color: var(--text);
+  color: #fff;
   font-weight: 700;
-  text-decoration-color: var(--accent);
-  text-underline-offset: .22em;
+  text-decoration-color: #8dbaff;
+  text-underline-offset: .24em;
 }
 .footer-crv:hover,
 .footer-crv:focus-visible {
-  color: var(--accent);
+  color: #b7d7ff;
 }
 
 @media (max-width: 640px) {
-  .site-footer > div { flex-direction: column; }
-  .site-footer .sep { display: none; }
+  .site-footer > div { justify-content: center; }
 }
 
 /* Centralização elegante */
@@ -387,11 +369,7 @@ p{margin:8px 0;color:var(--text)}
   border-radius:14px;
   padding:14px;
   border:1px solid var(--border);
-  background-color: var(--card);
-  background-image:
-    radial-gradient(circle, var(--card-dot) .65px, transparent 1.15px),
-    linear-gradient(145deg, color-mix(in srgb, var(--pill-accent, var(--accent)) 15%, transparent), transparent 74%);
-  background-size: 13px 13px, auto;
+  background-color: color-mix(in srgb, var(--card) 93%, var(--pill-accent, var(--accent)));
   position:relative;
   transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease;
 }
@@ -402,7 +380,7 @@ p{margin:8px 0;color:var(--text)}
 
 @media (hover:hover) and (pointer:fine){
   .pill:hover{ transform: translateY(-2px) scale(1.02); }
-  .pill:hover{ background-color: var(--card-hover); }
+  .pill:hover{ background-color: color-mix(in srgb, var(--card-hover) 90%, var(--pill-accent, var(--accent))); }
 }
 .pill h3{ transition: color .18s ease, text-shadow .18s ease; }
 .pill:hover h3{
@@ -413,12 +391,12 @@ p{margin:8px 0;color:var(--text)}
 
 /* ============ Mídia (imagens) ============ */
 .figure{ display:flex; align-items:center; justify-content:center; margin-top:14px; }
-.about-logo{
-  width:min(260px, 60%);
-  height:auto;
-  display:block;
-  padding:10px;
-  margin-left:auto; margin-right:auto;
+.figure--crv { width: 100%; }
+.figure--crv .img-link { width: min(280px, 100%); }
+.about-logo {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .avatar-round{
   width:160px; height:160px;
@@ -926,8 +904,8 @@ html:has(.natal-modal[open]) {
 }
 
 @keyframes natal-entrada {
-  from { opacity: 0; transform: translateY(8px) scale(.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .natal-modal-conteudo {
