@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="assets/css/app.css?v=13">
+  <link rel="stylesheet" href="assets/css/app.css?v=15">
   <link rel="stylesheet" href="assets/css/resultado.css?v=3">
 
   <!-- Chart.js -->
@@ -24,6 +24,7 @@
 
   <!-- JS -->
   <script defer src="assets/js/app.js?v=3"></script>
+  <script defer src="assets/js/natal.js"></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-V9YH324L1Y"></script>
@@ -39,7 +40,7 @@
 <header class="site-header">
   <div class="nav">
     <a class="brand" href="index.html">
-      <img src="assets/imagens/logo_disc.png" alt="DISC" class="brand-img">
+      <img src="assets/imagens/logo_disc.png" data-natal-src="assets/imagens/logo_disc_alt.png" alt="DISC" class="brand-img">
     </a>
 
   <nav class="links">
@@ -203,13 +204,35 @@
 
       <div class="figure">
         <a class="img-link"
-           href="https://www.linkedin.com/in/prof-me-paulo-rubens-rocha-albino/"
-           target="_blank" rel="noopener noreferrer">
+           href="https://www.linkedin.com/in/professorpaulorocha/"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="LinkedIn do Prof. Paulo Rubens Rocha Albino">
           <img src="assets/imagens/foto2.jpeg"
                alt="Prof. Paulo Rubens Rocha Albino"
                class="avatar-round">
         </a>
       </div>
+
+      <ul class="professor-social" aria-label="Redes sociais do professor">
+        <li>
+          <a class="professor-social-link professor-social-link--linkedin"
+             href="https://www.linkedin.com/in/professorpaulorocha/"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="LinkedIn do Prof. Paulo Rocha">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            <span class="professor-social-tooltip" aria-hidden="true">LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a class="professor-social-link professor-social-link--instagram"
+             href="https://www.instagram.com/eusouprofpaulorocha/"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Instagram do Prof. Paulo Rocha">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            <span class="professor-social-tooltip" aria-hidden="true">Instagram</span>
+          </a>
+        </li>
+      </ul>
     </div>
 
     <!-- EMPRESA -->
@@ -224,7 +247,7 @@
         <a class="img-link"
            href="https://crvsolucoesti.com"
            target="_blank" rel="noopener noreferrer">
-          <img src="assets/imagens/logo1.png"
+          <img src="assets/imagens/logo_crv_oficial.png" width="1002" height="534"
                alt="CRV Soluções em TI"
                class="about-logo">
         </a>
@@ -263,10 +286,23 @@
 
 <footer class="site-footer">
   <div>
-    <span>© CRV Soluções em T.I</span>
+    <span>© <a class="footer-crv" href="https://crvsolucoesti.com" target="_blank" rel="noopener noreferrer">CRV Soluções em TI</a></span>
     <span class="sep">·</span>
     <span>Teste DISC adaptado pelo Prof. Me. Paulo Rubens Rocha Albino</span>
   </div>
 </footer>
+<dialog class="natal-modal" aria-labelledby="natal-titulo" aria-describedby="natal-mensagem">
+  <form method="dialog" class="natal-modal-conteudo">
+    <button class="natal-modal-fechar" aria-label="Fechar mensagem de fim de ano">×</button>
+    <img class="natal-modal-logo" data-src="assets/imagens/logo_disc_alt.png" width="2172" height="724" alt="DISC">
+    <h2 id="natal-titulo">Boas festas!</h2>
+    <p class="natal-modal-mensagem" id="natal-mensagem">
+      Agradecemos por fazer parte da nossa jornada neste ano. Desejamos a você e à sua família
+      um Feliz Natal e um novo ano com boas descobertas, saúde e conquistas.
+    </p>
+    <p class="natal-modal-assinatura">Equipe Teste DISC</p>
+    <button class="natal-modal-continuar" autofocus>Continuar no site</button>
+  </form>
+</dialog>
 </body>
 </html>
