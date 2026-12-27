@@ -32,9 +32,9 @@
 
 // ========= Âncoras com rolagem suave =========
 (() => {
-  const headerOffset = 72;
+  const headerOffset = () => (document.querySelector('.site-header')?.offsetHeight || 72) + 14;
   const smoothScrollTo = (el) => {
-    const y = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+    const y = el.getBoundingClientRect().top + window.scrollY - headerOffset();
     window.scrollTo({ top: y, behavior: 'smooth' });
   };
 

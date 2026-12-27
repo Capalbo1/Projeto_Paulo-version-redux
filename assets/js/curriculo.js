@@ -40,7 +40,7 @@ function preencherSelects(container){
 
   // ANOS
   const anoAtual = new Date().getFullYear();
-  const anoMax = anoAtual + 50;
+  const anoMax = anoAtual + 10;
   const anoMin = 1950;
 
   // ANO INÍCIO
@@ -53,6 +53,7 @@ function preencherSelects(container){
       op.textContent = i;
       sel.appendChild(op);
     }
+    sel.value = anoAtual; // já vem no ano atual
   });
 
 // ANO FIM
@@ -65,6 +66,7 @@ container.querySelectorAll("select[name='ano_fim']").forEach(sel=>{
     op.textContent = i;
     sel.appendChild(op);
   }
+  if (sel.options[0].value !== "atual") sel.value = anoAtual; // já vem no ano atual
 });
 
   // 🔥 COMPORTAMENTO "ATUAL"
@@ -427,6 +429,26 @@ function validarDados(dados) {
   });
 
   // =============================
+  // MOSTRAR TODOS OS CAMPOS DE UMA VEZ (ou voltar a mostrar aos poucos)
+  // =============================
+  const btnVerTudo = document.getElementById("ver-tudo");
+  if (btnVerTudo) {
+    const temValor = grupo => grupo.some(el => [el, ...el.querySelectorAll("input, textarea")].some(c => typeof c.value === "string" && c.type !== "button" && c.type !== "checkbox" && c.value.trim() !== ""));
+    const alternar = todos => {
+      let ultima = 0;
+      etapas.forEach((grupo, i) => { if (temValor(grupo)) ultima = i + 1; });
+      etapas.forEach((grupo, i) => grupo.forEach(el => {
+        const ver = todos || i <= ultima;
+        el.classList.toggle("etapa-oculta", !ver);
+        el.classList.toggle("etapa-visivel", ver);
+      }));
+      btnVerTudo.setAttribute("aria-pressed", todos);
+      btnVerTudo.querySelector("span").textContent = todos ? "Mostrar campos aos poucos" : "Mostrar todos os campos";
+    };
+    btnVerTudo.addEventListener("click", () => alternar(btnVerTudo.getAttribute("aria-pressed") !== "true"));
+  }
+
+  // =============================
   // CARD DE REVISÃO (sugestão, não bloqueio)
   // =============================
   function iniciarRevisao() {
@@ -751,7 +773,7 @@ if (form) {
     if (!validarDados(dados)) return;
 
     // 🔒 evita duplicado
-    if (!sessionStorage.getItem("curriculo_enviado")) {
+    if (document.getElementById("autoriza")?.checked && !sessionStorage.getItem("curriculo_enviado")) {
       sessionStorage.setItem("curriculo_enviado", "1");
       enviarCurriculo(dados);
     }
@@ -769,7 +791,7 @@ if (btnImprimir) {
     if (!validarDados(dados)) return;
 
     // 🔒 evita duplicado
-    if (!sessionStorage.getItem("curriculo_enviado")) {
+    if (document.getElementById("autoriza")?.checked && !sessionStorage.getItem("curriculo_enviado")) {
       sessionStorage.setItem("curriculo_enviado", "1");
       enviarCurriculo(dados);
     }
@@ -802,7 +824,7 @@ if (btnImprimir) {
       const mf = item.querySelector('[name="mes_fim"]')?.value || "";
       const af = item.querySelector('[name="ano_fim"]')?.value || "";
       const descricao = item.querySelector('[name="descricao"]')?.value?.trim() || "";
-      if (empresa || cargo || mi) experiencias.push({
+      if (empresa || cargo || descricao) experiencias.push({
       empresa: capitalizarTexto(empresa),
       cargo: capitalizarTexto(cargo),
       periodo: (af === "atual")
@@ -1047,6 +1069,8 @@ function salvarPDF(dados) {
   }
 
 function enviarCurriculo(dados) {
+  // nome e e-mail só são guardados com autorização da pessoa
+  if (!document.getElementById("autoriza")?.checked) return;
   console.log("🔥 ENVIAR CURRICULO DISPARADO", dados);
 
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWSaOvWrh5N0Rbr9kVs_iDE9B4Aqvb5A_3WyINoRXWTCcUe2Vsbn7-YIiI4mfB8Ijv/exec";

@@ -19,9 +19,6 @@
   <link rel="stylesheet" href="assets/css/app.css?v=17">
   <link rel="stylesheet" href="assets/css/resultado.css?v=5">
 
-  <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
   <!-- JS -->
   <script defer src="assets/js/app.js?v=3"></script>
   <script defer src="assets/js/natal.js"></script>
@@ -34,6 +31,8 @@
     gtag('js', new Date());
     gtag('config', 'G-V9YH324L1Y');
   </script>
+  <link rel="stylesheet" href="assets/css/mescla.css?v=20261227b">
+  <script defer src="assets/js/formas.js?v=20261227b"></script>
 </head>
 
 <body>
@@ -44,163 +43,41 @@
     </a>
 
   <nav class="links">
-    <a href="index.html#sobre">Sobre</a>
-    <a href="index.html#politica">Política</a>
-    <a class="button primary" href="consentimento.html">Teste DISC</a>
-    <a class="button primary" href="curriculo.html">Criar Currículo</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#politica">Política</a>
+    <a class="button primary cheio" href="#teste">Teste DISC</a>
+    <a class="button primary sec" href="#curriculo-card">Criar Currículo</a>
 
     <div class="theme-switch">
       <span class="theme-label">Tema</span>
-      <button class="theme-toggle" id="themeToggle">🌗</button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema">🌗</button>
     </div>
   </nav>
   </div>
 </header>
 
 <main class="container">
-
-  <!-- HERO -->
-  <section class="hero card center">
-    <div class="hero-text">
-      <h1>Metodologia DISC – Perfil Comportamental</h1>
-      <p>Entenda tendências do seu comportamento de forma prática e objetiva. As letras D/I/S/C
-        <strong>não aparecem</strong> durante o teste; o resultado é mostrado apenas ao final.</p>
-    </div>
+  <section class="card entra">
+    <div><a class="autor" href="#sobre"><img src="assets/imagens/foto2.jpeg" width="58" height="58" alt=""><span>Teste DISC adaptado pelo <b>Prof. Me. Paulo Rubens Rocha Albino</b></span></a>
+    <h1>Metodologia DISC <span>Perfil Comportamental</span></h1>
+    <p>Entenda ten­dên­cias do seu com­por­ta­mento de forma prática e obje­tiva. As letras D/I/S/C <strong>não apa­re­cem</strong> durante o teste; o resul­tado é mos­trado apenas ao final.</p>
+    <div class="bts"><a class="button primary cheio" href="#teste">Teste DISC</a><a class="button primary sec" href="#curriculo-card">Criar Currículo</a></div></div>
+    <div class="forma"><canvas aria-hidden="true"></canvas><img src="assets/imagens/imgdiscclaro.webp" alt=""></div>
+    <div class="perfis"><button type="button"><b>D • Dominância</b><span>Foco em resultados, ação e desafios.</span></button><button type="button"><b>I • Influência</b><span>Comunicação, carisma e trabalho com pessoas.</span></button><button type="button"><b>S • Estabilidade</b><span>Paciência, cooperação e consistência.</span></button><button type="button"><b>C • Conformidade</b><span>Análise, precisão e atenção a regras.</span></button></div>
   </section>
-
-    <!-- O que é o DISC -->
-  <section id="o-que-e" class="card center">
-    <h2>O que é o DISC?</h2>
-    <p>DISC é um modelo de <strong>tendências comportamentais</strong>. Ele não “rotula” nem
-       define sua personalidade de forma absoluta — serve para apoiar autoconhecimento,
-       comunicação em equipe e gestão no ambiente de trabalho.</p>
-
-    <!-- DISC Cards -->
-    <div class="grid4 disc-cards">
-      <article class="pill d">
-        <h3>D • Dominância</h3>
-        <p>Foco em resultados, ação e desafios.</p>
-      </article>
-      <article class="pill i">
-        <h3>I • Influência</h3>
-        <p>Comunicação, carisma e trabalho com pessoas.</p>
-      </article>
-      <article class="pill s">
-        <h3>S • Estabilidade</h3>
-        <p>Paciência, cooperação e consistência.</p>
-      </article>
-      <article class="pill c">
-        <h3>C • Conformidade</h3>
-        <p>Análise, precisão e atenção a regras.</p>
-      </article>
-    </div>
-
-    <p class="note">⚠️ <strong>Importante:</strong> o teste DISC <u>não é avaliação clínica
-    ou psicológica</u> e não substitui acompanhamento profissional.</p>
-  </section>
-
-        <!-- CARD PRINCIPAL DE DESTAQUE -->
-  <section class="card promo-main-card">
-
-    <div class="promo-grid">
-
-      <!-- DISC -->
-      <article class="promo-card">
-        <a href="#politica" class="promo-link">
-
-          <div class="promo-image-wrap">
-            <img src="assets/imagens/imgdiscclaro.png"
-                 alt="Teste DISC"
-                 class="promo-image promo-light">
-
-            <img src="assets/imagens/imgdiscescuro.png"
-                 alt="Teste DISC"
-                 class="promo-image promo-dark">
-
-            <div class="promo-overlay"></div>
-
-            <div class="promo-content">
-
-            <h2>Descubra tendências do seu perfil comportamental</h2>
-
-            <p>
-              Resultado visual, rápido e objetivo para apoio em autoconhecimento,
-              estudos e ambiente profissional.
-            </p>
-
-            <span class="promo-badge">
-              <i class="fa-solid fa-arrow-down"></i>
-              Teste DISC
-            </span>
-
-          </div>
-          </div>
-
-        </a>
-      </article>
-
-      <!-- CURRÍCULO -->
-      <article class="promo-card">
-        <a href="#curriculo-card" class="promo-link">
-
-          <div class="promo-image-wrap">
-            <img src="assets/imagens/imgcvclaro.png"
-                 alt="Criar currículo"
-                 class="promo-image promo-light">
-
-            <img src="assets/imagens/imgcvescuro.png"
-                 alt="Criar currículo"
-                 class="promo-image promo-dark">
-
-            <div class="promo-overlay"></div>
-
-            <div class="promo-content">
-
-            <h2>Monte um currículo moderno pronto para PDF</h2>
-
-            <p>
-              Estrutura profissional, prática e otimizada para impressão
-              e envio em processos seletivos.
-            </p>
-
-            <span class="promo-badge">
-              <i class="fa-solid fa-arrow-down"></i>
-              Criar Currículo
-            </span>
-
-          </div>
-          </div>
-
-        </a>
-      </article>
-
-    </div>
-
-  </section>
-
-    <!-- COMO FUNCIONA -->
-  <section id="como-funciona" class="card center">
-    <h2>Como funciona</h2>
-    <ol class="steps">
-      <li><strong>Consentimento LGPD</strong> e identificação (nome e e-mail).</li>
-      <li>Responda a <strong>12 perguntas</strong> de múltipla escolha (as alternativas são
-          <em>embaralhadas</em> e as letras D/I/S/C ficam ocultas).</li>
-      <li>Veja seu <strong>resultado</strong> com gráfico e interpretações.</li>
-    </ol>
-  </section>
-
-<!-- Sobre (Professor + Plataforma juntos) -->
-<section id="sobre" class="card">
+  <section id="o-que-e" class="card center"><h2>O que é o DISC?</h2><p>DISC é um modelo de <strong>ten­dên­cias com­por­ta­men­tais</strong>. Ele não “rotula” nem define sua per­so­na­li­dade de forma abso­luta — serve para apoiar auto­co­nhe­ci­mento, comu­ni­ca­ção em equipe e gestão no ambi­ente de tra­ba­lho.</p><p class="note">⚠️ <strong>Impor­tante:</strong> o teste DISC <u>não é ava­li­a­ção clínica ou psi­co­ló­gica</u> e não subs­ti­tui acom­pa­nha­mento pro­fis­si­o­nal.</p></section>
+  <section id="como-funciona" class="card center"><h2>Como funciona</h2><ol class="passos"><li><p><strong>Con­sen­ti­mento LGPD</strong> e iden­ti­fi­ca­ção (nome e e-mail).</p></li><li><p>Res­ponda a <strong>12 per­gun­tas</strong> de múl­ti­pla escolha (as alter­na­ti­vas são <em>emba­ra­lha­das</em> e as letras D/I/S/C ficam ocultas).</p></li><li><p>Veja seu <strong>resul­tado</strong> com gráfico e inter­pre­ta­ções.</p></li></ol></section>
+  <div class="dupla">
+    <section id="teste" class="card center"><div class="fig"><img class="cl" src="assets/imagens/imgdiscclaro.webp" width="1536" height="1024" alt="Teste DISC"><img class="es" src="assets/imagens/imgdiscescuro.webp" width="1536" height="1024" alt="Teste DISC"></div><div class="t"><h2>Descubra tendências do seu perfil comportamental</h2><p>Resul­tado visual, rápido e obje­tivo para apoio em auto­co­nhe­ci­mento, estudos e ambi­ente pro­fis­si­o­nal.</p><a class="button primary cheio" href="consentimento.html">Teste DISC</a></div></section>
+    <section id="curriculo-card" class="card center"><div class="fig"><img class="cl" src="assets/imagens/imgcvclaro.webp" width="1536" height="1024" alt="Criar currículo"><img class="es" src="assets/imagens/imgcvescuro.webp" width="1536" height="1024" alt="Criar currículo"></div><div class="t"><h2>Monte um currículo moderno pronto para PDF</h2><p>Estru­tura pro­fis­si­o­nal, prática e oti­mi­zada para impres­são e envio em pro­ces­sos sele­ti­vos.</p><p class="note">Adaptado pelo Prof. Me. Paulo Rubens Rocha Albino · Seus dados só são armazenados se você autorizar.</p><a class="button primary sec" href="curriculo.html">Criar Currículo</a></div></section>
+  </div>
+  <section id="sobre" class="card">
   <div class="about-grid">
 
     <!-- PROFESSOR -->
     <div class="about-item">
       <h2>Sobre o desenvolvedor</h2>
-      <p>
-        Conteúdo do teste adaptado pelo
-        <strong>Prof. Me. Paulo Rubens Rocha Albino</strong>,
-        na disciplina de <em>Gestão de Pessoas/ambientes corporativos</em>.
-      </p>
+      <p>Con­te­údo do teste adap­tado pelo <strong>Prof. Me. Paulo Rubens Rocha Albino</strong>, na dis­ci­plina de <em>Gestão de Pessoas/<wbr>ambi­en­tes cor­po­ra­ti­vos</em>.</p>
 
       <div class="figure">
         <a class="img-link"
@@ -238,16 +115,13 @@
     <!-- EMPRESA -->
     <div class="about-item">
       <h2>Sobre a plataforma</h2>
-      <p>
-        Desenvolvida pela <strong>CRV Soluções em T.I</strong> para aplicação do teste DISC
-        em contexto acadêmico e corporativo. Interface rápida e responsiva.
-      </p>
+      <p>Desen­vol­vida pela <strong>CRV Solu­ções em T.I</strong> para apli­ca­ção do teste DISC em con­texto aca­dê­mico e cor­po­ra­tivo. Inter­face rápida e res­pon­siva.</p>
 
       <div class="figure figure--crv">
         <a class="img-link"
            href="https://crvsolucoesti.com"
            target="_blank" rel="noopener noreferrer">
-          <img src="assets/imagens/logo_oficial.png" width="1002" height="534"
+          <img src="assets/imagens/logo_oficial.webp" width="1002" height="534"
                alt="CRV Soluções em TI"
                class="about-logo">
         </a>
@@ -257,27 +131,16 @@
   </div>
 </section>
 
-  <!-- Política -->
   <section id="politica" class="card center">
     <h2>Política e Privacidade</h2>
     <p>De acordo com a Lei nº 13.709/2018 (LGPD), os dados informados serão usados
        exclusivamente para a realização do teste e estatísticas internas. Você pode solicitar
        a exclusão a qualquer momento.</p>
     <p>Teoria DISC (Marston, 1928) é domínio público.✅</p>
-    <a class="button primary" href="consentimento.html">Concordo e quero iniciar</a>
+    <a class="button primary cheio" href="consentimento.html">Concordo e quero iniciar</a>
   </section>
 
-  <section id="curriculo-card" class="card action-card center">
-  <h3>Criar Currículo</h3>
-  <p>
-    Monte seu currículo profissional —
-    formatação clássica, pronto para PDF e impressão.
-  </p>
-  <p class="note">Adaptado pelo Prof. Me. Paulo Rubens Rocha Albino · Seus dados não são armazenados.</p>
-  <a href="curriculo.html" class="button primary">Criar Currículo</a>
-</section>
-
-  <!-- Botão flutuante: Voltar ao topo -->
+    <!-- Botão flutuante: Voltar ao topo -->
   <button id="backToTop" class="back-to-top" aria-label="Voltar ao topo">
     <i class="fa-solid fa-arrow-up"></i>
   </button>

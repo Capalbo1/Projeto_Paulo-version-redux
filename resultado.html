@@ -25,8 +25,10 @@
   <!-- JS -->
   <script defer src="assets/js/app.js?v=3"></script>
   <script defer src="assets/js/natal.js"></script>
+  <link rel="stylesheet" href="assets/css/mescla.css?v=20261227b">
+  <script defer src="assets/js/formas.js?v=20261227b"></script>
 </head>
-<body>
+<body class="interna resultado">
 <header class="site-header">
   <div class="nav">
     <a class="brand" href="index.html">
@@ -86,13 +88,14 @@
         </p>
 
         <div class="actions">
-          <button class="button primary" onclick="document.body.classList.add('print-only'); window.print();">Salvar em PDF</button>
-          <a class="button primary" href="consentimento.html">Novo teste</a>
+          <button class="button primary cheio" onclick="document.body.classList.add('print-only'); window.print();">Salvar em PDF</button>
+          <a class="button primary sec" href="consentimento.html">Novo teste</a>
         </div>
       </div>
 
       <!-- DIREITA -->
       <div class="result-right">
+        <canvas class="forma-res" aria-hidden="true"></canvas>
         <figure class="chart-box">
           <canvas id="discChart" width="300" height="300"></canvas>
         </figure>

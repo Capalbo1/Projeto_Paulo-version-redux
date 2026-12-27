@@ -21,10 +21,12 @@
   <script defer src="assets/js/natal.js"></script>
 
   <!-- JS PRÓPRIO -->
-  <script defer src="assets/js/curriculo.js"></script>
+  <script defer src="assets/js/curriculo.js?v=20261227b"></script>
+  <link rel="stylesheet" href="assets/css/mescla.css?v=20261227b">
+  <script defer src="assets/js/lista.js?v=20261227b"></script>
 </head>
 
-<body>
+<body class="interna curriculo">
 
 <header class="site-header">
   <div class="nav">
@@ -35,10 +37,10 @@
       <a href="index.html">Início</a>
       <a href="index.html#sobre">Sobre</a>
       <a href="index.html#politica">Política</a>
-      <a class="button primary" href="consentimento.html">Teste DISC</a>
+      <a class="button primary cheio" href="index.html#teste">Teste DISC</a>
       <div class="theme-switch">
         <span class="theme-label">Tema</span>
-        <button class="theme-toggle" id="themeToggle">🌗</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema">🌗</button>
       </div>
     </nav>
   </div>
@@ -54,7 +56,7 @@
     </p>
     <p class="note">
       Adaptado pelo <strong>Prof. Me. Paulo Rubens Rocha Albino</strong> ·
-      Seus dados não são armazenados.
+      Seus dados só são armazenados se você autorizar.
     </p>
 
     <!-- AVISO -->
@@ -66,6 +68,7 @@
       <i class="fa-solid fa-circle-info"></i>
       <strong>Novos campos aparecem conforme o usuário vai preenchendo o formulário.</strong>
     </p>
+    <button type="button" class="button primary sec ver-tudo" id="ver-tudo" aria-pressed="false"><i class="fa-solid fa-list-check"></i> <span>Mostrar todos os campos</span></button>
   </section>
 
 <!-- FORMULÁRIO -->
@@ -265,11 +268,12 @@
       </div>
 
       <!-- AÇÕES -->
+      <label class="autoriza"><input type="checkbox" id="autoriza"> <span>Autorizo guardar meu nome e e-mail para estatísticas internas (opcional).</span></label>
       <div class="cta-row">
-        <button type="submit" class="button primary">
+        <button type="submit" class="button primary cheio">
           <i class="fa-solid fa-file-lines"></i> Salvar PDF
         </button>
-        <button type="button" class="button primary" id="btn-imprimir">
+        <button type="button" class="button primary sec" id="btn-imprimir">
           <i class="fa-solid fa-print"></i> Imprimir
         </button>
       </div>
