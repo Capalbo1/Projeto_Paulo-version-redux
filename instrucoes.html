@@ -73,6 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Reinicia progresso
     localStorage.setItem("disc_respostas", JSON.stringify([]));
     localStorage.setItem("disc_pergunta_atual", "0");
+    sessionStorage.removeItem("disc_enviado"); // cada teste novo é enviado, mesmo na mesma aba
 
     // Redireciona para a primeira pergunta
     window.location.href = "pergunta.html";
