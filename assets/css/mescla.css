@@ -39,3 +39,14 @@ html[data-theme=light] .es,html:not([data-theme=light]) .cl{display:none!importa
 }
 @media print{.forma-res,.ver-tudo{display:none!important}}
 @media(prefers-reduced-motion:reduce){.perfis button,.dupla img{transition:none}}
+/* avisos e confirmações: sempre no centro da tela */
+@media screen{
+html.modal-open{overflow:hidden}
+.alert-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#060d1ab8;backdrop-filter:blur(4px);overflow-y:auto;animation:avisoFundo .2s}
+.alert-modal{position:relative;width:min(100%,430px);padding:34px 28px 28px;text-align:center;background:var(--card);color:var(--text);border:1px solid var(--chrome-edge);border-radius:18px;box-shadow:0 30px 70px -20px #000c;overflow:hidden;animation:avisoCaixa .28s cubic-bezier(.2,.9,.3,1.2)}.alert-modal::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--disc-d) 25%,var(--disc-i) 0 50%,var(--disc-s) 0 75%,var(--disc-c) 0)}
+.alert-modal>i{font-size:42px;color:var(--accent);margin-bottom:14px}.alert-modal .text{font-size:1.08rem;line-height:1.5;text-wrap:balance;white-space:pre-line;overflow-wrap:anywhere}.alert-modal>div:last-of-type:not(.text){justify-content:center;flex-wrap:wrap;margin-top:22px!important}
+.alert-modal .close{position:absolute;right:10px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font-size:26px;line-height:1;cursor:pointer}.alert-modal .close:hover{background:color-mix(in srgb,var(--text) 12%,transparent)}
+.alert-modal .btn-confirmar{background:#1d63c9!important;border-color:#1d63c9!important;color:#fff!important}.alert-modal .btn-confirmar:hover{background:#154d9f!important}.alert-modal .btn-cancelar{border-color:color-mix(in srgb,var(--text) 55%,transparent)!important}.alert-modal .btn-cancelar:hover{background:var(--text)!important;color:var(--bg)!important}.alert-modal .button::before{display:none}
+}
+@keyframes avisoFundo{from{opacity:0}}@keyframes avisoCaixa{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){.alert-overlay,.alert-modal{animation:none}}
