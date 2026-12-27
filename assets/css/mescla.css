@@ -50,3 +50,25 @@ html.modal-open{overflow:hidden}
 }
 @keyframes avisoFundo{from{opacity:0}}@keyframes avisoCaixa{from{opacity:0;transform:translateY(16px) scale(.96)}}
 @media(prefers-reduced-motion:reduce){.alert-overlay,.alert-modal{animation:none}}
+/* PDF do resultado: folha limpa para impressão, em preto e branco, só o gráfico colorido */
+@media print{
+@page{margin:14mm 16mm}
+.so-tela,.resultado .result-card::before,.resultado .result-card::after,.resultado .disc-counts .dot{display:none!important}
+html body.resultado main.container{padding:0!important;font-size:13.5px}
+html body.resultado main.container,html body.resultado main.container *{color:#000!important;opacity:1!important}
+html body.resultado .result-card .result-grid,html body.resultado .result-suggestions,html body.resultado .suggestion-card.is-dominant{border:0!important;border-radius:0!important;padding:0!important;background:none!important}
+html body.resultado .result-card .result-head{text-align:center;border-bottom:1.5px solid #000!important;padding-bottom:16px!important;margin-bottom:26px!important}
+html body.resultado .result-card .result-head h2{text-align:center!important;font-size:30px!important;margin:0 0 8px!important}
+html body.resultado .pdf-meta{justify-content:center!important;font-size:13px!important}
+html body.resultado .result-card .result-grid{grid-template-columns:1fr 270px!important;gap:44px!important;align-items:center!important}
+html body.resultado .who{font-size:14px!important;margin-bottom:16px!important}html body.resultado .who strong{font-size:21px!important}
+html body.resultado .disc-counts li{border:0!important;border-bottom:1px solid #bdbdbd!important;border-radius:0!important;margin:0!important;padding:10px 2px!important;background:none!important}html body.resultado .disc-counts li:first-child{border-top:1px solid #bdbdbd!important}
+html body.resultado .disc-counts .label{font-size:14.5px!important}html body.resultado .disc-counts .value{font-size:17px!important}
+html body.resultado .pred{font-size:15px!important;margin:18px 0 0!important}html body.resultado .badge{font-size:16px!important;border:1.5px solid #000!important;background:none!important}
+html body.resultado canvas#discChart{max-width:260px!important;max-height:260px!important}
+html body.resultado .result-suggestions{margin-top:34px!important;padding-top:26px!important;border-top:1.5px solid #000!important}
+html body.resultado .result-suggestions .result-head h3{text-align:center!important;font-size:21px!important}html body.resultado .result-suggestions .muted{text-align:center!important;font-size:13.5px!important;margin-bottom:24px!important}
+html body.resultado .suggestion-title{font-size:18px!important;margin-bottom:6px!important}html body.resultado .suggestion-desc{font-size:14.5px!important;font-weight:400!important;margin-bottom:22px!important}
+html body.resultado .suggestion-lists{gap:44px!important}html body.resultado .suggestion-col h5{font-size:13px!important;padding-bottom:7px;margin-bottom:10px!important;border-bottom:1px solid #000}html body.resultado .suggestion-col li{font-size:14px!important;margin-bottom:7px!important}
+html body.resultado main.container::after{content:"Teste DISC adaptado pelo Prof. Me. Paulo Rubens Rocha Albino  ·  CRV Soluções em TI";display:block;text-align:center;font-size:11.5px;color:#000;margin-top:40px;padding-top:12px;border-top:1px solid #bdbdbd}
+}
